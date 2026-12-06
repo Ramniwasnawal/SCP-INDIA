@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCP INDIA | Classified Database</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#160909;border-bottom:2px solid #c62828;
+ padding:22px;text-align:center;
+}
+.logo{font-size:35px;font-weight:900;color:#e53935}
+.tag{font-size:11px;letter-spacing:4px;color:#aaa}
+nav{
+ display:flex;justify-content:center;gap:20px;
+ padding:15px;background:#111;
+ flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#f44336}
+.hero{
+ text-align:center;padding:55px 15px;
+ background:linear-gradient(#240909,#090909);
+}
+.hero h1{font-size:32px;color:#f44336}
+.hero p{color:#aaa}
+.warning{color:#ff5252;font-size:12px;letter-spacing:2px}
+.search{
+ width:90%;max-width:550px;padding:15px;
+ background:#171717;border:1px solid #8b2222;
+ color:white;border-radius:6px;margin-top:15px;
+}
+.container{max-width:1000px;margin:auto;padding:20px}
+.heading{border-left:4px solid #e53935;padding-left:12px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;margin-top:20px;
+}
+.card{
+ background:#151515;border:1px solid #333;
+ padding:18px;border-radius:8px;
+ transition:.2s;
+}
+.card:hover{border-color:#e53935;transform:translateY(-3px)}
+.card h3{color:#f44336}
+.card p{color:#aaa;font-size:14px;line-height:1.6}
+button{
+ background:#a51d1d;color:white;border:0;
+ padding:10px 15px;border-radius:4px;cursor:pointer;
+}
+button:hover{background:#e53935}
+footer{
+ text-align:center;background:#111;padding:25px;
+ margin-top:40px;color:#888;font-size:12px;
+}
+#details{
+ display:none;background:#1b1010;padding:20px;
+ border:1px solid #e53935;border-radius:8px;margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SCP INDIA</div>
+ <div class="tag">SECURE • CONTAIN • PROTECT</div>
+</header>
+
+<nav>
+ <a href="#home">HOME</a>
+ <a href="#database">DATABASE</a>
+ <a href="#about">ABOUT</a>
+</nav>
+
+<section class="hero" id="home">
+ <div class="warning">⚠ CLASSIFIED ACCESS ⚠</div>
+ <h1>WELCOME TO SCP INDIA</h1>
+ <p>Explore the mysterious world of SCP files.</p>
+ <input class="search" id="search"
+ placeholder="Search SCP number or name..."
+ oninput="filterSCP()">
+</section>
+
+<main class="container" id="database">
+ <h2 class="heading">SCP DATABASE</h2>
+ <p style="color:#888">Explore classified anomaly records.</p>
+
+ <div class="grid" id="scpList"></div>
+ <div id="details"></div>
+</main>
+
+<section class="container" id="about">
+ <h2 class="heading">ABOUT SCP INDIA</h2>
+ <p style="color:#aaa;line-height:1.8">
+ SCP INDIA is a fan-made SCP-themed archive website.
+ Explore fictional anomalies, mysterious objects
+ and original stories.
+ </p>
+</section>
+
+<footer>
+ <p>SCP INDIA © 2026</p>
+ <p>Fan-made project. Not affiliated with the SCP Foundation.</p>
+ <p>Original website and interface by SCP INDIA.</p>
+</footer>
+
+<script>
+const scps=[
+ {
+ id:"SCP-001",
+ name:"The Beginning",
+ level:"CLASSIFIED",
+ desc:"A mysterious fictional anomaly surrounded by secrets."
+ },
+ {
+ id:"SCP-049",
+ name:"The Plague Doctor",
+ level:"EUCLID",
+ desc:"A mysterious plague doctor-like humanoid anomaly."
+ },
+ {
+ id:"SCP-096",
+ name:"The Shy One",
+ level:"EUCLID",
+ desc:"A fictional anomaly known for its unusual reaction to being seen."
+ },
+ {
+ id:"SCP-106",
+ name:"The Old Man",
+ level:"KETER",
+ desc:"An elderly humanoid anomaly with unusual properties."
+ },
+ {
+ id:"SCP-173",
+ name:"The Sculpture",
+ level:"EUCLID",
+ desc:"A mysterious statue-like anomaly."
+ },
+ {
+ id:"SCP-682",
+ name:"Hard-to-Destroy Reptile",
+ level:"KETER",
+ desc:"A highly dangerous fictional reptilian anomaly."
+ },
+ {
+ id:"SCP-999",
+ name:"The Tickle Monster",
+ level:"SAFE",
+ desc:"A friendly orange gelatinous anomaly."
+ }
+];
+
+function showSCP(scp){
+ const box=document.getElementById("details");
+ box.style.display="block";
+ box.innerHTML=`
+ <h2 style="color:#f44336">${scp.id}</h2>
+ <h3>${scp.name}</h3>
+ <p>Object Class: ${scp.level}</p>
+ <p>${scp.desc}</p>
+ <button onclick="closeDetails()">CLOSE FILE</button>
+ `;
+ box.scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails(){
+ document.getElementById("details").style.display="none";
+}
+
+function render(list){
+ document.getElementById("scpList").innerHTML=
+ list.map(s=>`
+ <div class="card">
+ <h3>${s.id}</h3>
+ <p>${s.name}</p>
+ <p>Class: ${s.level}</p>
+ <button onclick="showSCP(scps.find(x=>x.id==='${s.id}'))">
+ OPEN FILE
+ </button>
+ </div>
+ `).join("");
+}
+
+function filterSCP(){
+ const q=document.getElementById("search").value.toLowerCase();
+ render(scps.filter(s=>
+ s.id.toLowerCase().includes(q)||
+ s.name.toLowerCase().includes(q)
+ ));
+}
+
+render(scps);
+</script>
+</body>
+</html>
